@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Trabalho Desenvolvimento web</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --border-color: #333333;
+            --accent-color: #bb86fc;
+            --input-bg: #2c2c2c;
+        }
+
+        /* 🌞 Tema claro */
+        body.light-mode {
+            --bg-color: #f5f5f5;
+            --container-bg: #ffffff;
+            --text-color: #121212;
+            --border-color: #cccccc;
+            --accent-color: #6200ee;
+            --input-bg: #eeeeee;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .main-container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Botão tema */
+        .theme-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .welcome-tab {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .welcome-tab h1 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .welcome-tab p {
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: var(--text-color);
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 5px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background-color: transparent;
+            color: var(--text-color);
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background-color: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+        }
+
+        .tab-button:hover:not(.active) {
+            background-color: #252525;
+        }
+
+        .tab-section {
+            display: none;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 4px;
+            background-color: #1a1a1a;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #bbb;
+        }
+
+        input[type="email"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="email"]:focus, textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1em;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        #error-msg {
+            color: #cf6679;
+            font-size: 0.8em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- Botão de tema -->
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+        <div class="welcome-tab">
+            <h1>Bem-vindo</h1>
+            <p>Escolha uma das opções abaixo.</p>
+        </div>
+
+        <nav class="tabs-nav">
+            <button class="tab-button" onclick="switchTab(event, 'sobre')">Sobre mim</button>
+            <button class="tab-button" onclick="switchTab(event, 'formacao')">Formação</button>
+            <button class="tab-button" onclick="switchTab(event, 'portfolio')">Portfólio</button>
+            <button class="tab-button" onclick="switchTab(event, 'contato')">Contato</button>
+        </nav>
+
+        <div class="content-container">
+            <div id="sobre" class="tab-section">
+                <h2 style="color: var(--accent-color);">Sobre mim</h2>
+                <p>Meu nome é Carlos Eduardo Rutsatz, tenho 25 anos e trabalho como técnico de informática. Nas horas livres, gosto de jogar videogame, ir à academia e assistir futebol.</p>
+            </div>
+
+            <div id="formacao" class="tab-section">
+                <h2 style="color: var(--accent-color);">Formação</h2>
+                <ul>
+                    <li>Administração</li>
+                    <li>Informática Básica</li>
+                    <li>Manutenção de Computadores</li>
+                    <li>Redes de Computadores</li>
+                    <li>Gerência de TI (mais recente)</li>
+
+                </ul>
+            </div>
+
+            <div id="portfolio" class="tab-section">
+                <h2 style="color: var(--accent-color);">Portfólio</h2>
+                <p>Aqui você encontrará meus projetos.
+                <p>https://github.com/NopEduu/Projetos-pessoais</p>    
+                <P></P>    
+                </p>
+            </div>
+
+            <div id="contato" class="tab-section">
+                <h2 style="color: var(--accent-color);">Contato</h2>
+                <form id="contactForm" onsubmit="validateForm(event)">
+                    <div class="form-group">
+                        <label>E-mail:</label>
+                        <input type="email" id="email" required>
+                        <span id="error-msg">Formato de e-mail inválido.</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem:</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(event, sectionId) {
+            const buttons = document.querySelectorAll('.tab-button');
+            const sections = document.querySelectorAll('.tab-section');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function validateForm(event) {
+            event.preventDefault();
+            
+            const emailInput = document.getElementById('email');
+            const errorMsg = document.getElementById('error-msg');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(emailInput.value)) {
+                errorMsg.style.display = 'block';
+                emailInput.style.borderColor = '#cf6679';
+            } else {
+                errorMsg.style.display = 'none';
+                emailInput.style.borderColor = '';
+                alert("Mensagem enviada com sucesso!");
+                document.getElementById('contactForm').reset();
+            }
+        }
+
+        // carregar tema salvo
+        window.onload = function() {
+            const theme = localStorage.getItem('theme');
+            const btn = document.querySelector('.theme-toggle');
+
+            if (theme === 'light') {
+                document.body.classList.add('light-mode');
+                btn.textContent = "🌞";
+            }
+        };
+
+        // alternar tema
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.querySelector('.theme-toggle');
+
+            if (document.body.classList.contains('light-mode')) {
+                btn.textContent = "🌞";
+                localStorage.setItem('theme', 'light');
+            } else {
+                btn.textContent = "🌙";
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+    </script>
+
+</body>
+</html>
